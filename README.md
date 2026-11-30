@@ -15,6 +15,7 @@ dashboard**, to show the components working together in a real-world form.
 - [Project structure](#project-structure)
 - [The demo page](#the-demo-page)
 - [Available scripts](#available-scripts)
+- [Production build and deployment](#production-build-and-deployment)
 - [Git workflow](#git-workflow)
 - [Notes and gotchas](#notes-and-gotchas)
 
@@ -272,9 +273,40 @@ Everything is client-side: the "API call" is a `setTimeout`, and data resets whe
 | --- | --- |
 | `npm run dev` | Start the dev server with hot module replacement |
 | `npm run build` | Type-check and build for production into `dist/` |
+| `npm run verify:dist` | Serve `dist/` over HTTP and check every asset loads (run after `build`) |
 | `npm run preview` | Serve the production build locally |
 | `npm run typecheck` | Run the TypeScript compiler only |
 | `npm run lint` | Lint with Oxlint |
+
+## Production build and deployment
+
+`npm run build` writes a static site to `dist/`. Any static host can serve it, for example
+Nginx, GitHub Pages, Netlify, Vercel, S3 or Cloudflare Pages.
+
+**Don't open `dist/index.html` by double-clicking it.** Browsers block JavaScript modules
+loaded from `file://` pages for security reasons, so the page stays blank and the console
+shows CORS errors. A Vite build has to be served over HTTP. To look at it locally:
+
+```bash
+npm run build
+npm run preview          # serves dist/ at http://localhost:4173
+```
+
+Any static server works too, for example `npx serve dist` or `python3 -m http.server -d dist`.
+
+**Asset paths are relative** (`base: './'` in `vite.config.ts`), so the same `dist/` folder
+works at a domain root (`https://example.com/`) or in a sub-folder
+(`https://example.com/my-app/`). If you add a router with nested URLs, set `base` to the
+absolute path the app is deployed under (see the comment in `vite.config.ts`).
+
+**Checking the build:** `npm run verify:dist` serves `dist/` over HTTP, once at the root
+and once under a nested sub-path. It then checks that every script, stylesheet, icon and
+font the page references returns `200`, and exits non-zero if anything is missing, so you
+can add it to CI:
+
+```bash
+npm run build && npm run verify:dist
+```
 
 ## Git workflow
 
