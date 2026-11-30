@@ -1,0 +1,44 @@
+# Normalize line endings: store LF in the repo, let Git pick the
+# working-tree EOL per platform unless overridden below.
+* text=auto eol=lf
+
+# Source files
+*.js      text eol=lf
+*.jsx     text eol=lf
+*.mjs     text eol=lf
+*.cjs     text eol=lf
+*.ts      text eol=lf
+*.tsx     text eol=lf
+*.css     text eol=lf
+*.html    text eol=lf
+*.json    text eol=lf
+*.md      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.svg     text eol=lf
+
+# Windows scripts need CRLF
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+
+# Lockfiles: always LF, and collapse them in diffs / exclude from language stats
+package-lock.json  text eol=lf -diff linguist-generated=true
+yarn.lock          text eol=lf -diff linguist-generated=true
+pnpm-lock.yaml     text eol=lf -diff linguist-generated=true
+
+# Binary assets
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.webp    binary
+*.avif    binary
+*.ico     binary
+*.woff    binary
+*.woff2   binary
+*.ttf     binary
+*.otf     binary
+*.eot     binary
+*.pdf     binary
+*.zip     binary
